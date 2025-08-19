@@ -143,10 +143,11 @@ export default function StillLookingReasonsStep({ onBack, onComplete, onTakeOffe
       </div>
 
       {/* Right - image */}
-      <div className="flex-1 lg:flex-shrink-0">
-        <div className="h-64 lg:h-full bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-r-lg overflow-hidden">
-          <img src="/empire-state-compressed.jpg" alt="Empire State Building" className="w-full h-full object-cover" />
-        </div>
+      <div className="hidden lg:block lg:w-1/3 bg-gray-100 p-2">
+        <div
+          className="w-full h-full bg-cover bg-center rounded-lg"
+          style={{ backgroundImage: "url('/empire-state-compressed.jpg')" }}
+        />
       </div>
     </div>
   );

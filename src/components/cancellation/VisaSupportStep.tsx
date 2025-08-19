@@ -10,7 +10,7 @@ interface VisaSupportStepProps {
 }
 
 export interface VisaData {
-  hasCompanyLawyer: 'yes' | 'no' | null;
+  hasCompanyLawyer: boolean | null;
   visaType: string;
 }
 
@@ -26,7 +26,7 @@ export default function VisaSupportStep({
 
   const isFormValid = visaData.hasCompanyLawyer !== null && visaData.visaType.trim().length > 0;
 
-  const handleLawyerSelection = (hasLawyer: 'yes' | 'no') => {
+  const handleLawyerSelection = (hasLawyer: boolean) => {
     setVisaData(prev => ({
       ...prev,
       hasCompanyLawyer: hasLawyer
@@ -76,24 +76,24 @@ export default function VisaSupportStep({
               Is your company providing an immigration lawyer to help with your visa?
             </label>
             <div className="flex space-x-3">
-              {['yes', 'no'].map((option) => (
+              {[true, false].map((option) => (
                 <button
-                  key={option}
-                  onClick={() => handleLawyerSelection(option as 'yes' | 'no')}
+                  key={String(option)}
+                  onClick={() => handleLawyerSelection(option)}
                   className={`flex-1 px-4 py-3 rounded-lg border-2 transition-colors ${
                     visaData.hasCompanyLawyer === option
                       ? 'border-[#8952fc] bg-[#8952fc] text-white'
                       : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
                   }`}
                 >
-                  {option === 'yes' ? 'Yes' : 'No'}
+                  {option ? 'Yes' : 'No'}
                 </button>
               ))}
             </div>
           </div>
 
           {/* Conditional Content Based on Lawyer Answer */}
-          {visaData.hasCompanyLawyer === 'yes' && (
+          {visaData.hasCompanyLawyer === true && (
             <div className="space-y-3">
               <label className="block text-sm font-medium text-gray-900">
                 What visa will you be applying for?*
@@ -108,7 +108,7 @@ export default function VisaSupportStep({
             </div>
           )}
 
-          {visaData.hasCompanyLawyer === 'no' && (
+          {visaData.hasCompanyLawyer === false && (
             <div className="space-y-3">
               <p className="text-gray-600">
                 We can connect you with one of our trusted partners.
@@ -140,15 +140,12 @@ export default function VisaSupportStep({
         </div>
       </div>
 
-      {/* Right Section - Empire State Building Image */}
-      <div className="flex-1 lg:flex-shrink-0">
-        <div className="h-64 lg:h-full bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-r-lg overflow-hidden">
-          <img
-            src="/empire-state-compressed.jpg"
-            alt="Empire State Building"
-            className="w-full h-full object-cover"
-          />
-        </div>
+      {/* Right - image */}
+      <div className="hidden lg:block lg:w-1/3 bg-gray-100 p-2">
+        <div
+          className="w-full h-full bg-cover bg-center rounded-lg"
+          style={{ backgroundImage: "url('/empire-state-compressed.jpg')" }}
+        />
       </div>
     </div>
   );

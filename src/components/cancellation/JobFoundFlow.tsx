@@ -58,7 +58,7 @@ export default function JobFoundFlow({ onBack, onContinue }: JobFoundFlowProps) 
                 Did you find this job with MigrateMate?*
               </label>
               <div className="flex space-x-3">
-                {['yes', 'no'].map((option) => (
+                {(['yes', 'no'] as const).map((option) => (
                   <button
                     key={option}
                     onClick={() => handleOptionSelect('foundWithMigrateMate', option)}
@@ -68,7 +68,7 @@ export default function JobFoundFlow({ onBack, onContinue }: JobFoundFlowProps) 
                         : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400'
                     }`}
                   >
-                    {option === 'yes' ? 'Yes' : 'No'}
+                    {option.charAt(0).toUpperCase() + option.slice(1)}
                   </button>
                 ))}
               </div>
@@ -155,15 +155,12 @@ export default function JobFoundFlow({ onBack, onContinue }: JobFoundFlowProps) 
         </div>
       </div>
 
-      {/* Right Section - Empire State Building Image */}
-      <div className="flex-1 lg:flex-shrink-0">
-        <div className="h-64 lg:h-full bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-r-lg overflow-hidden">
-          <img
-            src="/empire-state-compressed.jpg"
-            alt="Empire State Building"
-            className="w-full h-full object-cover"
-          />
-        </div>
+      {/* Right - image */}
+      <div className="hidden lg:block lg:w-1/3 bg-gray-100 p-2">
+        <div
+          className="w-full h-full bg-cover bg-center rounded-lg"
+          style={{ backgroundImage: "url('/empire-state-compressed.jpg')" }}
+        />
       </div>
     </div>
   );

@@ -42,6 +42,7 @@ export default function CancellationModal({
   const [jobSurveyData, setJobSurveyData] = useState<JobSurveyData | null>(null);
   const [feedbackData, setFeedbackData] = useState<string>('');
   const [visaData, setVisaData] = useState<VisaData | null>(null);
+  const [stillLookingVariant, setStillLookingVariant] = useState<'A' | 'B' | null>(null);
   
   // Update step when initialStep prop changes (from URL)
   useEffect(() => {
@@ -275,14 +276,11 @@ export default function CancellationModal({
           </div>
 
           {/* Right Section - Empire State Building Image */}
-          <div className="flex-1 lg:flex-shrink-0">
-            <div className="h-64 lg:h-full bg-gradient-to-br from-purple-400 via-pink-500 to-red-500 rounded-r-lg overflow-hidden">
-              <img
-                src="/empire-state-compressed.jpg"
-                alt="Empire State Building"
-                className="w-full h-full object-cover"
-              />
-            </div>
+          <div className="hidden lg:block lg:w-1/3 bg-gray-100 p-2">
+            <div
+              className="w-full h-full bg-cover bg-center rounded-lg"
+              style={{ backgroundImage: "url('/empire-state-compressed.jpg')" }}
+            />
           </div>
         </div>
       ) : currentStep === 'job-found-survey' ? (
@@ -314,7 +312,7 @@ export default function CancellationModal({
           discountedPrice={1500} // $15.00 (Variant B: $10 off)
         />
       ) : currentStep === 'still-looking-accepted' ? (
-        assignDeterministicVariant('user-1', 'still-looking-accepted') === 'A' ? (
+        stillLookingVariant === 'A' ? (
           <StillLookingAcceptedA onFinish={handleFinish} />
         ) : (
           <StillLookingAcceptedB onFinish={handleFinish} />

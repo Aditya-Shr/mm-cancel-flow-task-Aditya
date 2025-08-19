@@ -11,7 +11,7 @@ const supabase = createClient(supabaseUrl, supabaseServiceKey)
 
 // Validation schemas
 const JobSurveySchema = z.object({
-  foundWithMigrateMate: z.boolean(),
+  foundWithMigrateMate: z.enum(['yes', 'no']),
   rolesApplied: z.enum(['0', '1-5', '6-20', '20+']),
   companiesEmailed: z.enum(['0', '1-5', '6-20', '20+']),
   companiesInterviewed: z.enum(['0', '1-2', '3-5', '5+'])
@@ -22,7 +22,7 @@ const FeedbackSchema = z.object({
 })
 
 const VisaDataSchema = z.object({
-  companyProvidesLawyer: z.boolean(),
+  hasCompanyLawyer: z.boolean(),
   visaType: z.string().min(1, 'Visa type is required').max(100, 'Visa type too long')
 })
 
@@ -43,7 +43,7 @@ const rateLimitStore = new Map<string, { count: number; resetTime: number }>()
 function checkRateLimit(userId: string): boolean {
   const now = Date.now()
   const windowMs = 60 * 1000 // 1 minute
-  const maxRequests = 10 // 10 requests per minute
+  const maxRequests = 30 // Increased from 10 to 30
 
   const userData = rateLimitStore.get(userId)
   
@@ -236,8 +236,8 @@ async function handleFeedback(data: any) {
 
 async function handleVisaData(data: any) {
   try {
-    const validatedData = VisaDataSchema.parse(data)
-    const sanitizedVisaType = sanitizeInput(validatedData.visaType)
+    const validatedData = VisaDataSchema.parse(data);
+    const sanitizedVisaType = sanitizeInput(validatedData.visaType);
 
     // Get user's subscription
     const { data: subscription, error: subError } = await supabase
@@ -263,7 +263,7 @@ async function handleVisaData(data: any) {
         accepted_downsell: false,
         reason_data: {
           visaData: {
-            companyProvidesLawyer: validatedData.companyProvidesLawyer,
+            hasCompanyLawyer: validatedData.hasCompanyLawyer,
             visaType: sanitizedVisaType
           }
         }
